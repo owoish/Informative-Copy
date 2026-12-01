@@ -23,7 +23,7 @@ class VcsLocalChangesCopyProvider : ContextCopyProvider {
         settings: InformativeCopySettings.State,
         detailed: Boolean
     ): CopyExecution? {
-        if (event.getData(CommonDataKeys.EDITOR) != null) return null
+        if (CopyFocusUtils.isEditorFocused(event)) return null
         val project = event.project ?: return null
 
         val changes = event.getData(VcsDataKeys.SELECTED_CHANGES)?.toList()

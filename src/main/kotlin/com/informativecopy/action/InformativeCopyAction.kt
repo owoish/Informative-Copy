@@ -9,6 +9,7 @@ import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.application.ApplicationManager
+import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.ide.CopyPasteManager
 import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.ProgressManager
@@ -34,7 +35,12 @@ abstract class BaseInformativeCopyAction(
 
         var execution: CopyExecution? = null
         for (provider in providers) {
-            execution = provider.createExecution(e, settings, detailed)
+            execution = try {
+                provider.createExecution(e, settings, detailed)
+            } catch (t: Throwable) {
+                LOG.warn("Provider ${provider::class.java.simpleName} failed", t)
+                null
+            }
             if (execution != null) break
         }
 
@@ -95,6 +101,9 @@ abstract class BaseInformativeCopyAction(
                 .createNotification(message, type)
                 .notify(project)
         }
+    }
+    companion object {
+        private val LOG = Logger.getInstance(BaseInformativeCopyAction::class.java)
     }
 }
 

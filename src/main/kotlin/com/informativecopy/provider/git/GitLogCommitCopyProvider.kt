@@ -5,6 +5,7 @@ import com.informativecopy.format.FileChangeEntry
 import com.informativecopy.format.InformativeFormatter
 import com.informativecopy.provider.ContextCopyProvider
 import com.informativecopy.provider.CopyExecution
+import com.informativecopy.provider.CopyFocusUtils
 import com.informativecopy.provider.CopyPathResolver
 import com.informativecopy.settings.InformativeCopySettings
 import com.intellij.openapi.actionSystem.AnActionEvent
@@ -33,10 +34,12 @@ class GitLogCommitCopyProvider : ContextCopyProvider {
         settings: InformativeCopySettings.State,
         detailed: Boolean
     ): CopyExecution? {
-        if (event.getData(CommonDataKeys.EDITOR) != null) return null
+        if (CopyFocusUtils.isEditorFocused(event)) return null
         val project = event.project ?: return null
-        val selection = event.getData(VcsLogDataKeys.VCS_LOG_COMMIT_SELECTION) ?: return null
-        val commits = selection.commits
+        val commits = event.getData(VcsLogDataKeys.VCS_LOG_COMMIT_SELECTION)?.commits
+            ?.takeIf { it.isNotEmpty() }
+            ?: event.getData(VcsLogDataKeys.VCS_LOG)?.selectedCommits
+            ?: return null
         if (commits.isEmpty()) return null
 
         val targets = commits.map { CommitTarget(it.hash.asString(), it.root) }

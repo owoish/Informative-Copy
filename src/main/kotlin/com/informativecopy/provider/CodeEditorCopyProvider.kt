@@ -17,7 +17,7 @@ class CodeEditorCopyProvider : ContextCopyProvider {
         detailed: Boolean
     ): CopyExecution? {
         if (event.getData(LangDataKeys.CONSOLE_VIEW) != null) return null
-        val editor = event.getData(CommonDataKeys.EDITOR) ?: return null
+        val editor = CopyFocusUtils.getFocusedEditor(event) ?: return null
         val virtualFile = event.getData(CommonDataKeys.VIRTUAL_FILE)
             ?: FileDocumentManager.getInstance().getFile(editor.document)
             ?: return null

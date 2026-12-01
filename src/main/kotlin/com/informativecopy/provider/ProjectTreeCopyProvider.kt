@@ -16,7 +16,7 @@ class ProjectTreeCopyProvider : ContextCopyProvider {
         settings: InformativeCopySettings.State,
         detailed: Boolean
     ): CopyExecution? {
-        if (event.getData(CommonDataKeys.EDITOR) != null) return null
+        if (CopyFocusUtils.isEditorFocused(event)) return null
 
         val files = event.getData(CommonDataKeys.VIRTUAL_FILE_ARRAY)?.toList()
             ?.takeIf { it.isNotEmpty() }

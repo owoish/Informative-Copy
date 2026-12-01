@@ -26,7 +26,8 @@ class ToolWindowNodeCopyProvider : ContextCopyProvider {
 
     private val excludedToolWindowIds = setOf(
         "Project",
-        "SolutionExplorer"
+        "SolutionExplorer",
+        "Explorer"
     )
 
     override fun createExecution(
@@ -34,7 +35,7 @@ class ToolWindowNodeCopyProvider : ContextCopyProvider {
         settings: InformativeCopySettings.State,
         detailed: Boolean
     ): CopyExecution? {
-        if (event.getData(CommonDataKeys.EDITOR) != null) return null
+        if (CopyFocusUtils.isEditorFocused(event)) return null
 
         val toolWindow = event.getData(PlatformDataKeys.TOOL_WINDOW) ?: return null
         if (toolWindow.id in excludedToolWindowIds) return null

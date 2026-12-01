@@ -23,7 +23,7 @@ class DiffEditorCopyProvider : ContextCopyProvider {
         val diffViewer = event.getData(DiffDataKeys.DIFF_VIEWER)
         if (diffRequest == null && diffViewer == null) return null
 
-        val editor = event.getData(CommonDataKeys.EDITOR) ?: return null
+        val editor = CopyFocusUtils.getFocusedEditor(event) ?: return null
         val project = event.project
 
         var resolvedPath: String? = null

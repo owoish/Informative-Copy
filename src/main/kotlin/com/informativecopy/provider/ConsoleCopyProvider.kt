@@ -17,7 +17,7 @@ class ConsoleCopyProvider : ContextCopyProvider {
         settings: InformativeCopySettings.State,
         detailed: Boolean
     ): CopyExecution? {
-        val editor = event.getData(CommonDataKeys.EDITOR) ?: return null
+        val editor = CopyFocusUtils.getFocusedEditor(event) ?: return null
         val isConsole = event.getData(LangDataKeys.CONSOLE_VIEW) != null
         val hasFile = event.getData(CommonDataKeys.VIRTUAL_FILE) != null ||
             FileDocumentManager.getInstance().getFile(editor.document) != null
